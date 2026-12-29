@@ -1,0 +1,29 @@
+{
+	"geode": "6.2.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "ksol72.legacy-ship-physics",
+	"name": "2.1 Ship Physics",
+	"version": "1.3.0",
+	"developer": "KSol72",
+	"description": "Adds a per-level option to fly the ship with 2.1 physics.",
+	"links": {
+		"source": "https://github.com/KSol72/legacy-ship-physics"
+	},
+	"tags": ["gameplay", "offline"],
+	"settings": {
+		"safe-mode": {
+			"name": "Safe Mode",
+			"description": "Levels you play with the <cy>2.1 ship physics</c> don't save any progress: no percentages, completions, stars, orbs or coins. Attempts and jumps are still counted.\n\nOther levels are <cg>not affected</c>.",
+			"type": "bool",
+			"default": true
+		},
+		"always-enabled": {
+			"name": "Always Enabled",
+			"description": "Uses the <cy>2.1 ship physics</c> on every level that has the 2.2 ones. You can still turn it off for single levels in their options.\n\nBeating levels like this is <cr>not legitimate</c>.",
+			"type": "bool",
+			"default": false
+		}
+	}
+}
