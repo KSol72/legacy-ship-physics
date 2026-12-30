@@ -5,13 +5,27 @@
 	},
 	"id": "ksol72.legacy-ship-physics",
 	"name": "2.1 Ship Physics",
-	"version": "1.3.0",
+	"version": "1.5.0",
 	"developer": "KSol72",
 	"description": "Adds a per-level option to fly the ship with 2.1 physics.",
 	"links": {
 		"source": "https://github.com/KSol72/legacy-ship-physics"
 	},
-	"tags": ["gameplay", "offline"],
+	"tags": ["gameplay", "cheat", "offline"],
+	"dependencies": {
+		"ninxout.options_api": {
+			"version": ">=1.1.4",
+			"required": true
+		},
+		"eclipse.eclipse-menu": {
+			"version": ">=1.10.2",
+			"required": false
+		},
+		"legowiifun.cheat_api": {
+			"version": ">=1.2.4",
+			"required": false
+		}
+	},
 	"settings": {
 		"safe-mode": {
 			"name": "Safe Mode",
