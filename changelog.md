@@ -1,7 +1,7 @@
 # v1.5.0
 
 - The option in the level's options menu now comes from <cy>Options API</c>, so it works together with other mods that add options there. This also fixes a crash. Options API is now required
-- The <cr>2.1 Ship</c> tag is now see-through, uses the game's own font even with a texture pack, and goes above other mods' text in its corner
+- The <cr>2.1 Ship</c> tag is now see-through and goes above other mods' text in its corner
 - Safe Mode can't be undone by another mod's own safe mode anymore
 - With Safe Mode on, mods that check for Testmode don't count your runs either
 - Reports itself to <cy>Cheat API</c>, if you have it

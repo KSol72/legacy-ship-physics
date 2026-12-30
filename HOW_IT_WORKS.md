@@ -56,7 +56,7 @@ Every hook calls the original, with two exceptions. `onPlay` doesn't while the r
 
 `CheatIndicator` is one text in the bottom right corner.
 
-- **Font:** it uses the font file in the game's own `Resources` folder. Texture packs can replace `bigFont.fnt` with any other font, and the tag should look the same in every recording. If that file can't be used, the tag has the font of the texture pack.
+- **Font:** it uses the game's big font, `bigFont.fnt`. If a texture pack replaces that font, the tag has the font of the texture pack, like the rest of the game.
 - **Place:** four times per second it looks for texts of the game and of other mods, such as Globed's ping. If one is in the way, the tag goes above it. It only reads where they are and never changes them. It doesn't go back down until the level is opened again, so it doesn't jump around. If the whole lower half is full, it stays where it is.
 - Texts that a mod doesn't draw with the game's own text classes can't be found this way.
 

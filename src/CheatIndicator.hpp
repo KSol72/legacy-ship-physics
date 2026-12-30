@@ -2,9 +2,7 @@
 
 #include <Geode/Geode.hpp>
 #include <Geode/ui/OverlayManager.hpp>
-#include <asp/fs/fs.hpp>
 
-#include <algorithm>
 #include "FreePlace.hpp"
 
 // The red tag that shows a level is being played with the 2.1 ship, so recordings can be checked.
@@ -51,7 +49,7 @@ private:
         if (!CCNode::init()) return false;
         m_layer = layer;
 
-        m_label = createLabel("2.1 Ship");
+        m_label = cocos2d::CCLabelBMFont::create("2.1 Ship", "bigFont.fnt");
         if (!m_label) return false;
         m_label->setScale(SCALE);
         m_label->setAnchorPoint({ 1.f, 0.f });
@@ -60,29 +58,6 @@ private:
 
         this->schedule(schedule_selector(CheatIndicator::makeWay), INTERVAL);
         return true;
-    }
-
-    // Uses the game's own Pusab. Texture packs can replace "bigFont.fnt" with any other font, and the
-    // tag should look the same in every recording. With the full path, the game doesn't look for the
-    // font in texture packs.
-    static cocos2d::CCLabelBMFont* createLabel(char const* text) {
-        float const quality = cocos2d::CCDirector::get()->getContentScaleFactor();
-        std::string const name = quality >= 4.f ? "bigFont-uhd" : quality >= 2.f ? "bigFont-hd" : "bigFont";
-        auto const path = geode::dirs::getResourcesDir().join(name);
-
-        // A font is two files: .fnt says where each letter is in the .png. The game looks for the
-        // .png next to the .fnt, but it only understands "/" there. With "\" it would take the .png
-        // of the texture pack, and cut the letters out of the wrong picture.
-        std::string font = path.string();
-        std::replace(font.begin(), font.end(), '\\', '/');
-
-        if (asp::fs::exists(geode::dirs::getResourcesDir().join(name + ".fnt"))) {
-            auto const label = cocos2d::CCLabelBMFont::create(text, (font + ".fnt").c_str());
-            // Only if both files are really from the same place.
-            auto const picture = cocos2d::CCTextureCache::get()->textureForKey((font + ".png").c_str());
-            if (label && picture && label->getTexture() == picture) return label;
-        }
-        return cocos2d::CCLabelBMFont::create(text, "bigFont.fnt");
     }
 
     static place::Box getBox(cocos2d::CCNode* node) {
